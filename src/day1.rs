@@ -18,7 +18,7 @@ fn solve(data: &[i64], reverse: bool) -> i64 {
     }
 
     let mut count_pairs: Vec<(i64, i64)> = counts.into_iter().collect();
-    count_pairs.sort_by_key(|(_, count)| if reverse { -*count } else { *count });
+    count_pairs.sort_unstable_by_key(|(_, count)| if reverse { -*count } else { *count });
     count_pairs.iter().take(3).map(|(key, _)| *key).product()
 }
 

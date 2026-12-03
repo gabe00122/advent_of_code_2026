@@ -8,18 +8,16 @@ fn puzzle_input() -> Result<Vec<char>, Box<dyn Error>> {
     Ok(chars)
 }
 
-const PATTERN: [char; 6] = ['o', 'y', 'g', 'b', 'v', 'r'];
-
-fn calc_distance(data: &[char]) -> i64 {
+fn calc_distance(data: &[char], pattern: &[char]) -> i64 {
     let mut distance = 0;
-    let mut iter = PATTERN.into_iter().cycle();
+    let mut iter = pattern.into_iter().cycle();
 
     for &goal in data {
         loop {
             let next = iter.next().unwrap();
             distance += 1;
 
-            if next == goal {
+            if *next == goal {
                 break;
             }
         }
@@ -28,19 +26,20 @@ fn calc_distance(data: &[char]) -> i64 {
     distance
 }
 
-fn part2_sort(data: &[char]) -> Vec<char> {
+fn part2_sort(data: &[char], pattern: &[char]) -> Vec<char> {
     let mut data: Vec<char> = data.to_vec();
-    data.sort_by_key(|d| Reverse(PATTERN.iter().position(|o| *o == *d)));
+    data.sort_unstable_by_key(|d| Reverse(pattern.iter().position(|o| *o == *d)));
 
     data
 }
 
 pub fn run() -> Result<(), Box<dyn Error>> {
     let data = puzzle_input()?;
-    println!("Part 1: {}", calc_distance(&data));
+    let pattern = ['o', 'y', 'g', 'b', 'v', 'r'];
 
-    let sorted_data = part2_sort(&data);
-    println!("Part 2: {}", calc_distance(&sorted_data));
+    println!("Part 1: {}", calc_distance(&data, &pattern));
+    let sorted_data = part2_sort(&data, &pattern);
+    println!("Part 2: {}", calc_distance(&sorted_data, &pattern));
 
     Ok(())
 }
