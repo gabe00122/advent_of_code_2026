@@ -1,5 +1,6 @@
-use std::{error::Error, fs};
+use std::fs;
 
+use anyhow::Result;
 use itertools::iproduct;
 
 struct PuzzleMap {
@@ -8,7 +9,7 @@ struct PuzzleMap {
     height: usize,
 }
 
-fn puzzle_input() -> Result<PuzzleMap, Box<dyn Error>> {
+fn puzzle_input() -> Result<PuzzleMap> {
     let lines: Vec<Vec<char>> = fs::read_to_string("input/day3.txt")?
         .lines()
         .map(|line| line.chars().collect())
@@ -62,7 +63,7 @@ fn solve(data: &PuzzleMap, allow_rotation: bool) -> usize {
         .sum()
 }
 
-pub fn run() -> Result<(), Box<dyn Error>> {
+pub fn run() -> Result<()> {
     let data = puzzle_input()?;
     println!("part1: {}", solve(&data, false));
     println!("part2: {}", solve(&data, true));

@@ -1,6 +1,7 @@
-use std::{cmp::Reverse, error::Error, fs};
+use anyhow::Result;
+use std::{cmp::Reverse, fs};
 
-fn puzzle_input() -> Result<Vec<char>, Box<dyn Error>> {
+fn puzzle_input() -> Result<Vec<char>> {
     let chars: Vec<char> = fs::read_to_string("input/day2.txt")?
         .chars()
         .filter(|c| *c != '\n')
@@ -33,7 +34,7 @@ fn part2_sort(data: &[char], pattern: &[char]) -> Vec<char> {
     data
 }
 
-pub fn run() -> Result<(), Box<dyn Error>> {
+pub fn run() -> Result<()> {
     let data = puzzle_input()?;
     let pattern = ['o', 'y', 'g', 'b', 'v', 'r'];
 

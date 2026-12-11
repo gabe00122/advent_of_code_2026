@@ -1,8 +1,9 @@
-use std::{error::Error, fs};
+use std::fs;
 
+use anyhow::Result;
 use rustc_hash::FxHashMap;
 
-fn puzzle_input() -> Result<Vec<i64>, Box<dyn Error>> {
+fn puzzle_input() -> Result<Vec<i64>> {
     let data = fs::read_to_string("input/day1.txt")?
         .lines()
         .map(|line| line.parse::<i64>())
@@ -22,7 +23,7 @@ fn solve(data: &[i64], reverse: bool) -> i64 {
     count_pairs.iter().take(3).map(|(key, _)| *key).product()
 }
 
-pub fn run() -> Result<(), Box<dyn Error>> {
+pub fn run() -> Result<()> {
     let data = puzzle_input()?;
 
     println!("part1: {}", solve(&data, true));
